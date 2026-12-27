@@ -23,28 +23,29 @@ export const ChapterContent = ({ paragraphs, largeBreakpoints, smallBreakpoints 
 }
 
 
-const ChapterBody = ({ paragraphs, breakpoints }: { paragraphs?: string[]; breakpoints?: ChapterBreakpoints[] }) => {
+const ChapterBody = ({ paragraphs = [], breakpoints = [] }: { paragraphs?: string[]; breakpoints?: ChapterBreakpoints[] }) => {
     const getGradient = (opacity: number, imageSrc?: string) => {
         return `linear-gradient(rgba(0,0,0,${opacity}), rgba(0,0,0,${opacity})), url(${imageSrc})`;
     }
 
-    const getStartPoint = (index: number) => {
-        if (index === 0) return 0;
-        return breakpoints ? breakpoints[index - 1].breakpoint : 0;
-    }
-
     return <>
-        {breakpoints?.map((bp, index) => (
-            <LectureBox key={bp.imageSrc} width={'100%'} display={'flex'} justifyContent={'center'}
-            ignoreTopPadding={index !== 0}
-            ignoreBottomPadding={index !== breakpoints.length -1}
-            sx={{
-                backgroundImage: getGradient(bp.opacity, bp.imageSrc),
-                backgroundPosition: bp.position ?? 'center',
-                backgroundSize: 'cover',
-            }}>
-                <NovelBody bodyParagraphs={paragraphs?.slice(getStartPoint(index), bp.breakpoint) ?? []} />
-            </LectureBox>
-        ))}
+        {breakpoints.map((bp, index) => {
+            const isLastSection = index === breakpoints.length - 1;
+            const start = breakpoints[index - 1]?.breakpoint ?? 0;
+            const end = isLastSection ? paragraphs.length : bp.breakpoint;
+
+            return (
+                <LectureBox key={bp.imageSrc} width={'100%'} display={'flex'} justifyContent={'center'}
+                    ignoreTopPadding={index !== 0}
+                    ignoreBottomPadding={!isLastSection}
+                    sx={{
+                        backgroundImage: getGradient(bp.opacity, bp.imageSrc),
+                        backgroundPosition: bp.position ?? 'center',
+                        backgroundSize: 'cover',
+                    }}>
+                    <NovelBody bodyParagraphs={paragraphs.slice(start, end)} />
+                </LectureBox>
+            );
+        })}
     </>
 }

@@ -234,8 +234,16 @@
 }
 
 .character {
-    font-family: Georgia, "Times New Roman", Times, serif;
+    font-family: "Trebuchet MS", Arial, sans-serif;
     font-style: italic;
+}
+
+.translated-chapter p {
+    font-family: "Noto Sans", Arial, sans-serif !important;
+}
+
+.translated-chapter .character {
+    font-family: inherit;
 }
 
 .character1 {
