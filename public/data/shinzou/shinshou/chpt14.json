@@ -5,6 +5,7 @@
     },
     "chapterData": {
         "chapterFile": "chpt_14.txt",
+        "languages": ["EN"],
         "titleData": {
             "smallTitleImg": "title",
             "largeTitleImg": "title",

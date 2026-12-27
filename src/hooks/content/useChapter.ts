@@ -13,13 +13,13 @@ export const useChapter = (props: { chapterFile?: string }) => {
         let tsukiMessage1: string[] = [];
         let tsukiMessage2: string[] = [];
         let paragraphIndex = 0;
-        const data = fileData.split('-*-').filter(line => line.trim() !== '');
-        if (fileData.includes('-*-')) {
+        const data = fileData.split('-*-');
+        if (data.length >= 3 || (data[0].trim() && data[1]?.trim())) {
             tsukiMessage1 = readBodyParagraphs(data[0]);
-            tsukiMessage2 = readBodyParagraphs(data[2]);
+            tsukiMessage2 = readBodyParagraphs(data[2] ?? '');
             paragraphIndex = 1;
         }
-        const paragraphs = readBodyParagraphs(data[paragraphIndex]);
+        const paragraphs = readBodyParagraphs(data[paragraphIndex] ?? '');
         setParagraphs(paragraphs);
         setTsukiMessage1(tsukiMessage1);
         setTsukiMessage2(tsukiMessage2);

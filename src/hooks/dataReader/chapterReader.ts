@@ -21,6 +21,8 @@ export const useChapterData = (props: { filePath: string }) => {
 
         return {
             chapterFile: getFromTraductionsFolder(traductionsFolderName + chapterData.chapterFile),
+            languageFiles: Object.fromEntries((chapterData.languages ?? []).map((lang: string) =>
+                [lang, getFromTraductionsFolder(traductionsFolderName + lang + "/" + chapterData.chapterFile)])),
             titleData: getTitleData(chapterData.titleData, bgImageFolderName),
             tsukiMessage1Data: chapterData.tsukiMessage1Data && getTsukiMessageData(chapterData.tsukiMessage1Data),
             tsukiMessage2Data: chapterData.tsukiMessage2Data && getTsukiMessageData(chapterData.tsukiMessage2Data),
